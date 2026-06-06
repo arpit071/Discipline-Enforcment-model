@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/register.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<header>
+  <h2>ADMIN PANEL</h2>
+  <button class="home-btn" onclick="goHome()">
+    <i data-lucide="home"></i>
+  </button>
+</header>
+
+<div class="container">
+
+  <!-- INPUT FORM -->
+  <div class="card" style="display:flex; flex-direction: column;">
+    <h3>Scan Card</h3>
+    <p>Place your Card</p>
+    <div style="display: flex; flex-direction: row;">
+      <button class="scn-btn" onclick="startScan()">Start Scanning</button>
+      <button class="scn-btn" id="stop-btn" onclick="stopScan()" disabled>Stop Scanning</button>
+    </div>
+      
+    <p id="uid-display" style="margin-top: 12px; font-size: 14px; color: #64b5f6;"></p>
+  </div>
+
+  <!-- INPUT FORM -->
+  <div class="card">
+    <h3>Add User</h3>
+    <input id="name" type="text" placeholder="Enter Name" disabled>
+    <input id="sno" type="text" placeholder="Enter Service No." disabled>
+    <button class="add-btn" id="add-btn" onclick="addUser()" disabled>Add User</button>
+  </div>
+
+  <!-- USER TABLE -->
+  <div class="card">
+    <h3>Registered Users</h3>
+
+    <table>
+
+
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>sno</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="userTable">
+      </tbody>
+
+
+    </table>
+
+
+  </div>
+
+</div>
+
+<script type="module" src="Scripts/Admin.js">
+</script>
+
+</body>
+</html>

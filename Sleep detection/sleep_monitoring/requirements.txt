@@ -1,0 +1,10 @@
+streamlit
+ultralytics
+facenet-pytorch
+opencv-python
+pandas
+numpy
+scikit-learn
+torch
+torchvision
+deep-sort-realtime

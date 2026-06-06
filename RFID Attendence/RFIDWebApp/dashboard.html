@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+<header>
+  <h2>Dashboard</h2>
+
+  <button class="home-btn" onclick="goHome()" title="Home">
+    <i data-lucide="home"></i>
+  </button>
+</header>
+
+<div class="container">
+
+  <!-- TOP ROW -->
+  <div class="row">
+
+    <!-- PARADE STATE -->
+    <div class="card">
+      <h3>Parade State</h3>
+      <div class="stats">
+        <div class="stat">
+          <h2 id="onParade">0</h2>
+          <p>On Parade</p>
+        </div>
+        <div class="stat">
+          <h2 id="offParade">0</h2>
+          <p>Off Parade</p>
+        </div>
+        <div class="stat">
+          <h2 id="totalUsers">0</h2>
+          <p>Total</p>
+        </div>
+      </div>
+    </div>
+
+
+  <!-- LIVE LOG TABLE -->
+  <div class="card">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Live Attendance Log</h3>
+      <div>
+        <button class="add-btn" onclick="exportLog()">Export Excel</button>
+        <button class="add-btn" onclick="clearLog()">Clear Log</button>
+        <p id="log-date" style="font-size: 13px; color: gray; margin-bottom: 8px;"></p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Name</th>
+          <th>Time In</th>
+          <th>Time Out</th>
+        </tr>
+      </thead>
+
+      <tbody id="logTable">
+        <!-- Dummy Data -->
+        <tr>
+          <td>1</td>
+          <td>Rahul</td>
+          <td>09:00 AM</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Ananya</td>
+          <td>09:05 AM</td>
+          <td>12:00 PM</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Kiran</td>
+          <td>09:10 AM</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script type="module" src="Scripts/dashboard.js"></script>
+
+</body>
+</html>

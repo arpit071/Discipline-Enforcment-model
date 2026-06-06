@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;           /* was height: 100vh — min-height lets content breathe on small screens */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('../Images/BG_Home.jpg') no-repeat center center / cover;
+  overflow: hidden;
+  position: relative;
+}
+
+/* DARK OVERLAY */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.43);
+  z-index: -1;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+  padding: 1.5rem;             /* prevents content touching screen edges on mobile */
+  width: 100%;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 7vw, 3rem);   /* was fixed 48px */
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: clamp(0.75rem, 2.5vw, 0.9rem);  /* was fixed 14px */
+  opacity: 0.7;
+  margin-bottom: 40px;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;             /* cards wrap instead of overflow on small screens */
+  gap: clamp(1rem, 5vw, 2.5rem);  /* was fixed 40px gap */
+  justify-content: center;
+}
+
+.card {
+  width: clamp(140px, 40vw, 220px);   /* was fixed 220px */
+  height: clamp(100px, 20vw, 140px);  /* was fixed 140px */
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  animation: float 4s ease-in-out infinite;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.icon {
+  font-size: clamp(1.3rem, 5vw, 1.8rem);  /* was fixed 28px */
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: clamp(0.85rem, 3.5vw, 1.1rem);  /* was fixed 18px */
+  font-weight: 500;
+}
+
+/* Glow Effects */
+.admin {
+  box-shadow: 0 0 20px rgba(255, 75, 75, 0.3);
+}
+
+.dashboard {
+  box-shadow: 0 0 20px rgba(91, 134, 229, 0.3);
+}
+
+.admin:hover {
+  box-shadow: 0 0 40px rgba(255, 75, 75, 0.6);
+}
+
+.dashboard:hover {
+  box-shadow: 0 0 40px rgba(91, 134, 229, 0.6);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Footer */
+.footer {
+  margin-top: clamp(1.5rem, 6vw, 3rem);  /* was fixed 50px */
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+/* ── Breakpoints ─────────────────────────────────────────────── */
+
+/* Small phones: stack cards vertically */
+@media (max-width: 400px) {
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: min(260px, 80vw);
+    height: 110px;
+  }
+}
+
+/* Landscape phones: tighten vertical spacing */
+@media (max-height: 500px) and (orientation: landscape) {
+  .subtitle {
+    margin-bottom: 20px;
+  }
+
+  .card {
+    height: 90px;
+  }
+
+  .footer {
+    margin-top: 1rem;
+  }
+}
